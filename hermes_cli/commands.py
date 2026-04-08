@@ -124,6 +124,15 @@ COMMAND_REGISTRY: list[CommandDef] = [
                subcommands=("connect", "disconnect", "status")),
     CommandDef("plugins", "List installed plugins and their status",
                "Tools & Skills", cli_only=True),
+    CommandDef("crew", "Route a note or query through the crew workspace", "Tools & Skills",
+               args_hint="[note or request]"),
+    CommandDef("scribe", "Capture a brain dump into a structured crew frame", "Tools & Skills",
+               args_hint="<note>"),
+    CommandDef("seek", "Search saved crew frames and daily notes", "Tools & Skills",
+               args_hint="<query>"),
+    CommandDef("connect", "Find likely links between crew frames", "Tools & Skills",
+               args_hint="[query]"),
+    CommandDef("audit", "Check crew workspace health and note hygiene", "Tools & Skills"),
 
     # Info
     CommandDef("commands", "Browse all commands and skills (paginated)", "Info",

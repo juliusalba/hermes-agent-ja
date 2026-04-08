@@ -2150,6 +2150,9 @@ class GatewayRunner:
         if canonical == "voice":
             return await self._handle_voice_command(event)
 
+        if canonical in {"crew", "scribe", "seek", "connect", "audit"}:
+            return await self._handle_crew_workspace_command(event, canonical)
+
         # User-defined quick commands (bypass agent loop, no LLM call)
         if command:
             if isinstance(self.config, dict):
@@ -3501,6 +3504,15 @@ class GatewayRunner:
         if page != requested_page:
             lines.append(f"_(Requested page {requested_page} was out of range, showing page {page}.)_")
         return "\n".join(lines)
+
+    async def _handle_crew_workspace_command(self, event: MessageEvent, canonical: str) -> str:
+        """Handle /crew, /scribe, /seek, /connect, and /audit commands."""
+        from hermes_cli.crew_workspace import handle_crew_command
+
+        try:
+            return handle_crew_command(canonical, event.get_command_args().strip())
+        except ValueError as e:
+            return str(e)
     
     async def _handle_model_command(self, event: MessageEvent) -> Optional[str]:
         """Handle /model command — switch model for this session.
