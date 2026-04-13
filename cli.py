@@ -3913,6 +3913,21 @@ class HermesCLI:
         print(f"  Home:    {display}")
         print()
 
+    def _handle_crew_workspace_command(self, canonical: str, cmd_original: str) -> None:
+        """Handle /crew, /scribe, /seek, /connect, and /audit commands."""
+        from hermes_cli.crew_workspace import handle_crew_command
+
+        parts = cmd_original.split(None, 1)
+        args = parts[1] if len(parts) > 1 else ""
+        try:
+            output = handle_crew_command(canonical, args)
+        except ValueError as e:
+            print(str(e))
+            return
+        print()
+        print(output)
+        print()
+
     def show_config(self):
         """Display current configuration with kawaii ASCII art."""
         # Get terminal config from environment (which was set from cli-config.yaml)
@@ -5537,6 +5552,8 @@ class HermesCLI:
                         print(f"  {status} {p['name']}{version}{detail}{error}")
             except Exception as e:
                 print(f"Plugin system error: {e}")
+        elif canonical in {"crew", "scribe", "seek", "connect", "audit"}:
+            self._handle_crew_workspace_command(canonical, cmd_original)
         elif canonical == "rollback":
             self._handle_rollback_command(cmd_original)
         elif canonical == "snapshot":

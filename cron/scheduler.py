@@ -410,9 +410,9 @@ def _run_job_script(script_path: str) -> tuple[bool, str]:
     path injection.
 
     Args:
-        script_path: Path to a Python script.  Relative paths are resolved
-            against HERMES_HOME/scripts/.  Absolute and ~-prefixed paths
-            are also validated to ensure they stay within the scripts dir.
+        script_path: Path to a Python or shell (.sh) script.  Relative paths
+            are resolved against HERMES_HOME/scripts/.  Absolute and ~-prefixed
+            paths are also validated to ensure they stay within the scripts dir.
 
     Returns:
         (success, output) — on failure *output* contains the error message so the
@@ -448,8 +448,13 @@ def _run_job_script(script_path: str) -> tuple[bool, str]:
     script_timeout = _get_script_timeout()
 
     try:
+        # Use bash for .sh scripts, Python for everything else
+        if path.suffix == ".sh":
+            cmd = ["/bin/bash", str(path)]
+        else:
+            cmd = [sys.executable, str(path)]
         result = subprocess.run(
-            [sys.executable, str(path)],
+            cmd,
             capture_output=True,
             text=True,
             timeout=script_timeout,
