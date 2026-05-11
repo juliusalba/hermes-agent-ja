@@ -3709,6 +3709,12 @@ class TelegramAdapter(BasePlatformAdapter):
         recognised as mentions by :meth:`_message_mentions_bot`.
         """
         if not self._is_group_chat(message):
+            # DMs: only allow if sender is in free_response_chats (or list is empty/wildcard = unrestricted)
+            sender_id = str(getattr(getattr(message, "from_user", None), "id", ""))
+            free_chats = self._telegram_free_response_chats()
+            if free_chats and "*" not in free_chats and sender_id not in free_chats:
+                logger.info("[%s] DM from unauthorized user %s rejected (not in free_response_chats)", self.name, sender_id)
+                return False
             return True
 
         thread_id = getattr(message, "message_thread_id", None)

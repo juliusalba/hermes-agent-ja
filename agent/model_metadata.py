@@ -139,12 +139,12 @@ DEFAULT_CONTEXT_LENGTHS = {
     # fuzzy-match collisions (e.g. "anthropic/claude-sonnet-4" is a
     # substring of "anthropic/claude-sonnet-4.6").
     # OpenRouter-prefixed models resolve via OpenRouter live API or models.dev.
-    "claude-opus-4-7": 1000000,
-    "claude-opus-4.7": 1000000,
-    "claude-opus-4-6": 1000000,
-    "claude-sonnet-4-6": 1000000,
-    "claude-opus-4.6": 1000000,
-    "claude-sonnet-4.6": 1000000,
+    "claude-opus-4-7": 819200,
+    "claude-opus-4.7": 819200,
+    "claude-opus-4-6": 819200,
+    "claude-sonnet-4-6": 819200,
+    "claude-opus-4.6": 819200,
+    "claude-sonnet-4.6": 819200,
     # Catch-all for older Claude models (must sort after specific entries)
     "claude": 200000,
     # OpenAI — GPT-5 family (most have 400k; specific overrides first)
@@ -169,7 +169,7 @@ DEFAULT_CONTEXT_LENGTHS = {
     "gpt-4.1": 1047576,
     "gpt-4": 128000,
     # Google
-    "gemini": 1048576,
+    "gemini": 819200,
     # Gemma (open models served via AI Studio)
     "gemma-4": 256000,  # Gemma 4 family
     "gemma4": 256000,  # Ollama-style naming (e.g. gemma4:31b-cloud)
@@ -183,21 +183,21 @@ DEFAULT_CONTEXT_LENGTHS = {
     # below remains as a 128K fallback for older / unknown DeepSeek model
     # ids (e.g. via custom endpoints).
     # https://api-docs.deepseek.com/zh-cn/quick_start/pricing
-    "deepseek-v4-pro": 1_000_000,
-    "deepseek-v4-flash": 1_000_000,
-    "deepseek-chat": 1_000_000,
-    "deepseek-reasoner": 1_000_000,
+    "deepseek-v4-pro": 819200,
+    "deepseek-v4-flash": 819200,
+    "deepseek-chat": 819200,
+    "deepseek-reasoner": 819200,
     "deepseek": 128000,
     # Meta
     "llama": 131072,
     # Qwen — specific model families before the catch-all.
     # Official docs: https://help.aliyun.com/zh/model-studio/developer-reference/
-    "qwen3-coder-plus": 1000000,  # 1M context
+    "qwen3-coder-plus": 819200,
     "qwen3-coder": 262144,        # 256K context
     "qwen": 131072,
-    # MiniMax — official docs: 204,800 context for all models
+    # MiniMax — official docs: 204,800 base, M2.7 supports up to 1M but cap at 820k for reliability
     # https://platform.minimax.io/docs/api-reference/text-anthropic-api
-    "minimax": 204800,
+    "minimax": 819200,
     # GLM
     "glm": 202752,
     # xAI Grok — xAI /v1/models does not return context_length metadata,
@@ -236,9 +236,9 @@ DEFAULT_CONTEXT_LENGTHS = {
     "moonshotai/Kimi-K2-Thinking": 262144,
     "MiniMaxAI/MiniMax-M2.5": 204800,
     "XiaomiMiMo/MiMo-V2-Flash": 262144,
-    "mimo-v2-pro": 1048576,
-    "mimo-v2.5-pro": 1048576,
-    "mimo-v2.5": 1048576,
+    "mimo-v2-pro": 819200,
+    "mimo-v2.5-pro": 819200,
+    "mimo-v2.5": 819200,
     "mimo-v2-omni": 262144,
     "mimo-v2-flash": 262144,
     "zai-org/GLM-5": 202752,

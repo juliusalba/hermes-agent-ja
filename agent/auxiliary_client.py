@@ -275,7 +275,9 @@ _API_KEY_PROVIDER_AUX_MODELS_FALLBACK: Dict[str, str] = {
     "kilocode": "google/gemini-3-flash-preview",
     "ollama-cloud": "nemotron-3-nano:30b",
     "tencent-tokenhub": "hy3-preview",
+    "deepseek": "deepseek-chat",
 }
+_AUX_DEFAULT_MODEL = "deepseek-chat"
 
 # Legacy alias — callers that haven't been updated to _get_aux_model_for_provider()
 # can still use this dict directly. Kept in sync with _FALLBACK above.
@@ -286,8 +288,8 @@ _API_KEY_PROVIDER_AUX_MODELS: Dict[str, str] = _API_KEY_PROVIDER_AUX_MODELS_FALL
 # differs from their main chat model, map it here.  The vision auto-detect
 # "exotic provider" branch checks this before falling back to the main model.
 _PROVIDER_VISION_MODELS: Dict[str, str] = {
-    "xiaomi": "mimo-v2.5",
-    "zai": "glm-5v-turbo",
+    "xiaomi": "mimo-v2-omni",
+    "zai": "glm-5v-turbo",  # Z.AI / GLM vision model
 }
 
 # Providers whose endpoint does not accept image input, even though the
@@ -3205,8 +3207,7 @@ def get_async_text_auxiliary_client(task: str = "", *, main_runtime: Optional[Di
 
 
 _VISION_AUTO_PROVIDER_ORDER = (
-    "openrouter",
-    "nous",
+    "zai",       # Z.AI / GLM — glm-5v-turbo, the only vision backend
 )
 
 
